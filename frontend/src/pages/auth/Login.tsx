@@ -45,7 +45,7 @@ const Login = () => {
       }
     } else if (user.role === "serviceProvider") {
       if (!user.onboardingCompleted) {
-        navigate("/service-provider/onboarding");
+        navigate("/provider/onboarding");
       } else {
         navigate("/service-provider/");
       }
