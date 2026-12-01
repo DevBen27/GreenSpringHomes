@@ -70,7 +70,6 @@ const TenantOnboarding = lazy( () => import("./pages/onboarding/TenantOnboarding
 const ServiceProviderOnboarding = lazy( () => import("./pages/onboarding/ServiceProviderOnboarding") ); 
 const PropertyOwnerOnboarding = lazy( () => import("./pages/onboarding/PropertyOwnerOnboarding") );
 
-// Common pages
 //Service Provider pages
 const MyServices = lazy(() => import("./pages/serviceProvider/MyServices"));
 const ServiceSettings = lazy(() => import("./pages/serviceProvider/ServiceSettings"));
