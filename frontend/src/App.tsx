@@ -18,6 +18,7 @@ const PublicLayout = lazy(() => import("./layouts/PublicLayout"));
 const TenantLayout = lazy(() => import("./layouts/TenantLayout"));
 const OwnerLayout = lazy(() => import("./layouts/OwnerLayout"));
 const ServiceProviderLayout = lazy( () => import("./layouts/ServiceProviderLayout") );
+const AdminLayout = lazy(() => import("./layouts/AdminLayout"));
 
 // Public pages
 const LandingPage = lazy(() => import("./pages/public/LandingPage"));
@@ -49,8 +50,6 @@ const OwnerSettings = lazy( () => import("./pages/landlord/OwnerSettings") );
 const UpdateInfo = lazy(() => import("./pages/landlord/UpdateInfo")); 
 const EditProperty = lazy( () => import("./pages/landlord/EditProperty ") ); 
 const OwnerPropertyDetails = lazy( () => import("./pages/landlord/OwnerPropertyDetails") );
-// Admin Layout
-const AdminLayout = lazy(() => import("./layouts/AdminLayout"));
 
 // Admin Pages
 const Admin = lazy(() => import("./pages/admin/Admin"));
@@ -83,13 +82,8 @@ const SupportPage = lazy(()=>import("./pages/support/SupportPage"))
 const App = () => {
   const { pathname } = useLocation();
 
-  const isPublicPage = [
-    "/",
-    "/explore",
-    "/How-it-works",
-    "/help",
-  ].includes(pathname);
-
+  const isPublicPage = [ "/", "/explore", "/How-it-works", "/help", ].includes(pathname);
+  
   return (
     <>
       <ScrollToTop />
@@ -128,12 +122,7 @@ const App = () => {
   <Route path="/login" element={<Login />} />
   <Route path="/register" element={<Register />} />
   <Route path="/register/tenant" element={<Tenant />} />
-
-  <Route
-    path="/register/service-provider"
-    element={<ServiceProvider />}
-  />
-
+  <Route path="/register/service-provider" element={<ServiceProvider />} />
   <Route path="/register/property-owner" element={<PropertyOwner />} />
 
   {/* Email Verification */}
@@ -144,44 +133,39 @@ const App = () => {
 
     {/* Tenant Pages */}
   <Route element={<TenantLayout />}>
-  <Route path="/tenant/" element={<TenantHome />} />
-  <Route path="/tenant/saved-properties" element={<SavedProperties />} />
-  <Route path="/tenant/settings" element={<Settings />} />
-  <Route path="/tenant/details/:id" element={<PropertyDetails />} />
-  <Route path="/tenant/service-providers" element={<TenantServiceProviders />} />
-  <Route
-    path="/tenant/service-providers/:id"
-    element={<TenantServiceProviderDetails />}
-  />
-
-  <Route path="/tenant/support" element={<SupportPage />} />
-</Route>
+      <Route path="/tenant/" element={<TenantHome />} />
+      <Route path="/tenant/saved-properties" element={<SavedProperties />} />
+      <Route path="/tenant/settings" element={<Settings />} />
+      <Route path="/tenant/details/:id" element={<PropertyDetails />} />
+      <Route path="/tenant/service-providers" element={<TenantServiceProviders />} />
+      <Route path="/tenant/service-providers/:id" element={<TenantServiceProviderDetails />} />
+      <Route path="/tenant/support" element={<SupportPage />} />
+  </Route>
     {/* Property Owner Pages */}
- <Route element={<OwnerLayout />}>
-  <Route path="/owner/" element={<OwnerHome />} />
-  <Route path="/owner/properties" element={<OwnerProperties />} />
-  <Route path="/owner/properties/add" element={<Addproperties />} />
-  <Route path="/owner/messages" element={<OwnerMessages />} />
-  <Route path="/owner/notifications" element={<OwnerNotifications />} />
-  <Route path="/owner/settings" element={<OwnerSettings />} />
-  <Route path="/owner/update" element={<UpdateInfo />} />
-  <Route path="/owner/properties/edit/:id" element={<EditProperty />} />
-  <Route path="/owner/properties/:id" element={<OwnerPropertyDetails />} />
-  <Route path="/owner/service-providers" element={<LandlordServiceProviders />} />
-  <Route path="/owner/service-providers/:id" element={<LandlordServiceProvidersDetails />} />
+    <Route element={<OwnerLayout />}>
+      <Route path="/owner/" element={<OwnerHome />} />
+      <Route path="/owner/properties" element={<OwnerProperties />} />
+      <Route path="/owner/properties/add" element={<Addproperties />} />
+      <Route path="/owner/messages" element={<OwnerMessages />} />
+      <Route path="/owner/notifications" element={<OwnerNotifications />} />
+      <Route path="/owner/settings" element={<OwnerSettings />} />
+      <Route path="/owner/update" element={<UpdateInfo />} />
+      <Route path="/owner/properties/edit/:id" element={<EditProperty />} />
+      <Route path="/owner/properties/:id" element={<OwnerPropertyDetails />} />
+      <Route path="/owner/service-providers" element={<LandlordServiceProviders />} />
+      <Route path="/owner/service-providers/:id" element={<LandlordServiceProvidersDetails />} />
 
-  <Route path="/owner/support" element={<SupportPage />} />
-</Route>
+      <Route path="/owner/support" element={<SupportPage />} />
+    </Route>
 
     {/* Service Provider Pages */}
   <Route element={<ServiceProviderLayout />}>
-  <Route path="/service-provider/" element={<ServiceHome />} />
-  <Route path="/service-provider/services" element={<MyServices />} />
-  <Route path="/service-provider/settings" element={<ServiceSettings />} />
-  <Route path="/service-provider/notifications" element={<SeerviceNotification />} />
-
-  <Route path="/service-provider/support" element={<SupportPage />} />
-</Route>
+    <Route path="/service-provider/" element={<ServiceHome />} />
+    <Route path="/service-provider/services" element={<MyServices />} />
+    <Route path="/service-provider/settings" element={<ServiceSettings />} />
+    <Route path="/service-provider/notifications" element={<SeerviceNotification />} />
+    <Route path="/service-provider/support" element={<SupportPage />} />
+  </Route>
 
     {/* Onboarding */}
     <Route path="/tenant/onboarding" element={<TenantOnboarding />} />
@@ -202,14 +186,8 @@ const App = () => {
       <Route path="/admin/audit-logs" element={<AuditLogs />} />
       <Route path="/admin/settings" element={<AdminSettings />} />
       <Route path="/admin/users" element={<UserManagement />} />
-      <Route
-      path="/admin/properties/:propertyId"
-      element={<AdminPropertyDetails />}
-      />
-      <Route
-      path="/admin/customer-support"
-      element={<AdminSupport />}
-      />
+      <Route path="/admin/properties/:propertyId" element={<AdminPropertyDetails />} />
+      <Route path="/admin/customer-support" element={<AdminSupport />} />
     </Route>
   </Route>
 </Routes>
