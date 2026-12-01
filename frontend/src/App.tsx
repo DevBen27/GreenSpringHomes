@@ -185,7 +185,7 @@ const App = () => {
 
     {/* Onboarding */}
     <Route path="/tenant/onboarding" element={<TenantOnboarding />} />
-    <Route path="/service-provider/onboarding" element={<ServiceProviderOnboarding />} />
+    <Route path="/provider/onboarding" element={<ServiceProviderOnboarding />} />
     <Route path="/owner/onboarding" element={<PropertyOwnerOnboarding />} />
 
     {/* Admin Pages */}
