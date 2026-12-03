@@ -19,7 +19,7 @@ const audiences = [
   },
   {
     icon: FiTool,
-    title: "I offer a service",
+    title: "I offer a service / I Hire",
     text: "Carpenters, plumbers & more",
     cta: "Join as a Professional",
     to: "/register/service-provider",

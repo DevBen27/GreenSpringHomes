@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
@@ -79,6 +80,29 @@ const userSchema = new mongoose.Schema(
     contactVisibility: {
       type: Boolean,
       default: false,
+    },
+
+    // Public Property Owner Profile
+    publicProfile: {
+      slug: {
+        type: String,
+        lowercase: true,
+        trim: true,
+        unique: true,
+        sparse: true,
+      },
+
+      isPublic: {
+        type: Boolean,
+        default: true,
+      },
+
+      bio: {
+        type: String,
+        trim: true,
+        maxlength: 300,
+        default: "",
+      },
     },
 
     isActive: {

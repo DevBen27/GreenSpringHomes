@@ -8,7 +8,7 @@ import api from "../../services/api";
 import CompleteContactBanner from "./CompleteContactBanner";
 import RecentActivity from "./RecentActivity";
 import QuickActions from "./QuickActions";
-
+import PublicPropertyLink from "./PublicPropertyLink";
 export interface Property {
   _id: string;
   owner:
@@ -184,6 +184,8 @@ const OwnerHome = () => {
     <div className="min-h-screen bg-gray-50 pb-28 sm:pb-10">
       <div className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
         <CompleteContactBanner />
+
+        <PublicPropertyLink />
 
         {/* Header */}
         <header className="mb-6 flex items-end justify-between gap-4 sm:mb-8">

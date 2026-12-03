@@ -978,3 +978,77 @@ export const changePassword = async (req, res) => {
     });
   }
 };
+
+export const retriveProfile = async (req, res) => {
+  try {
+    const userId = req.user.id;
+
+    const user = await User.findById(userId).select(
+      "firstname lastname email role publicProfile"
+    );
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    if (user.role !== "propertyOwner") {
+      return res.status(403).json({
+        message: "Only property owners can access this profile",
+      });
+    }
+
+    // Generate a slug if the owner doesn't already have one.
+    if (!user.publicProfile?.slug) {
+      const baseSlug = `${user.firstname}-${user.lastname}`
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+
+      let slug = baseSlug || "property-owner";
+      let counter = 1;
+
+      // Ensure the slug is unique.
+      while (
+        await User.exists({
+          "publicProfile.slug": slug,
+          _id: { $ne: user._id },
+        })
+      ) {
+        slug = `${baseSlug || "property-owner"}-${counter}`;
+        counter++;
+      }
+
+      user.publicProfile = {
+        ...(user.publicProfile?.toObject?.() || {}),
+        slug,
+        isPublic: user.publicProfile?.isPublic ?? true,
+        bio: user.publicProfile?.bio || "",
+      };
+
+      await user.save();
+    }
+
+    const publicUrl = user.publicProfile?.slug
+      ? `${process.env.CLIENT_URL}/owner/${user.publicProfile.slug}`
+      : null;
+
+    return res.status(200).json({
+      message: "Public profile retrieved successfully",
+      profile: {
+        firstname: user.firstname,
+        lastname: user.lastname,
+        publicProfile: user.publicProfile,
+        publicUrl,
+      },
+    });
+  } catch (error) {
+    console.error("Retrieve profile error:", error);
+
+    return res.status(500).json({
+      message: "Failed to retrieve public profile",
+    });
+  }
+};

@@ -25,7 +25,7 @@ const LandingPage = lazy(() => import("./pages/public/LandingPage"));
 const ExplorePage = lazy(() => import("./pages/public/ExplorePage"));
 const HowItWorks = lazy(() => import("./pages/public/HowItWorks"));
 const Help = lazy(() => import("./pages/public/Help"));
-
+const PublicOwnerProfile = lazy(()=> import("./pages/public/PublicOwnerProfile"))
 // Authentication pages
 const Login = lazy(() => import("./pages/auth/Login"));
 const Register = lazy(() => import("./pages/auth/Register"));
@@ -115,6 +115,7 @@ const App = () => {
     <Route path="/How-it-works" element={<HowItWorks />} />
     <Route path="/help" element={<Help />} />
     <Route path="/contact" element={<Contact />} />
+    <Route path="/owner/:slug" element={<PublicOwnerProfile />} />
   </Route>
 
   {/* Authentication */}

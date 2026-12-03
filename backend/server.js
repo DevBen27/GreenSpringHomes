@@ -12,6 +12,7 @@ import adminRoutes from "./src/modules/admin/admin.routes.js";
 import serviceProviderRoutes from "./src/modules/serviceProviders/service-providers.routes.js";
 import supportRoutes from "./src/modules/customer-support/support.routes.js";
 import { apiLimiter } from "./src/middleware/rate-limit.middleware.js";
+import publicRoutes from "./src/modules/public/public.routes.js";
 
 
 
@@ -33,6 +34,7 @@ app.use("/api/saved-properties", savedPropertiesRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/service-providers', serviceProviderRoutes);
 app.use('/api/support', supportRoutes);
+app.use('/api/public', publicRoutes);
 app.get('/', (_, res)=>{ return res.json({ message:"Welcome to GreenSpringHomes" }) })
 console.log(PORT);
 
