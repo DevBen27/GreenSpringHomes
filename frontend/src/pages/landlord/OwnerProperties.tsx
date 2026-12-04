@@ -149,7 +149,7 @@ const OwnerProperties = () => {
               My Properties
             </h1>
             <p className="mt-1 text-sm text-gray-500">
-              Manage everything you've listed on QuickStay.
+              Manage everything you've listed on GreenSpringHomes.
             </p>
           </div>
 
@@ -248,7 +248,7 @@ const OwnerProperties = () => {
               No properties yet
             </h2>
             <p className="mt-2 max-w-sm text-sm leading-6 text-gray-500">
-              List your first property so people searching on QuickStay can
+              List your first property so people searching on GreenSpringHomes can
               find it.
             </p>
             <Link
@@ -481,7 +481,7 @@ const OwnerProperties = () => {
               <span className="font-medium text-gray-700">
                 {toDelete.title}
               </span>{" "}
-              will be removed from QuickStay. This can't be undone.
+              will be removed from GreenSpringHomes. This can't be undone.
             </p>
 
             <div className="mt-6 grid grid-cols-2 gap-3">
