@@ -74,12 +74,7 @@ const TenantHome = () => {
                 type="button"
                 aria-pressed={activeCategory === category.value}
                 onClick={() => setActiveCategory(category.value)}
-                className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-medium transition ${
-                  activeCategory === category.value
-                    ? "border-emerald-600 bg-emerald-600 text-white"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-emerald-500 hover:text-emerald-700"
-                }`}
-              >
+                className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-medium transition ${ activeCategory === category.value ? "border-emerald-600 bg-emerald-600 text-white" : "border-slate-200 bg-white text-slate-600 hover:border-emerald-500 hover:text-emerald-700" }`} >
                 {category.label}
               </button>
             ))}

@@ -25,6 +25,7 @@ export const propertyValidator = [
     "duplex",
     "bungalow",
     "self-contained",
+    "estate",
     "land",
     "office",
     "shop",
