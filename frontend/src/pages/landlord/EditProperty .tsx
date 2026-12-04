@@ -421,6 +421,7 @@ const removeNewVideo = () => {
                       "duplex",
                       "bungalow",
                       "self-contained",
+                      "estate",
                       "land",
                       "office",
                       "shop",

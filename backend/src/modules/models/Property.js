@@ -34,6 +34,7 @@ const propertySchema = new mongoose.Schema(
         "duplex",
         "bungalow",
         "self-contained",
+        "estate",
         "land",
         "office",
         "shop",

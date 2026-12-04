@@ -62,6 +62,7 @@ const TenantHome = () => {
               { label: "Duplexes", value: "duplex" },
               { label: "Bungalows", value: "bungalow" },
               { label: "Self Contained", value: "self-contained" },
+              { label: "Estates", value: "estate" },
               { label: "Land", value: "land" },
               { label: "Offices", value: "office" },
               { label: "Shops", value: "shop" },

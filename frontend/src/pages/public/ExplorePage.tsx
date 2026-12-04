@@ -107,21 +107,28 @@ const filteredProperties = useMemo(() => {
                 PROPERTY TYPE
               </label>
 
-              <select
-                value={propertyType}
-                onChange={(e) => setPropertyType(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-4 text-sm outline-none"
-              >
-                <option value="all">All properties</option>
-                <option value="apartment">Apartment</option>
-                <option value="house">House</option>
-                <option value="duplex">Duplex</option>
-                <option value="bungalow">Bungalow</option>
-                <option value="self-contained">Self-contained</option>
-                <option value="land">Land</option>
-                <option value="office">Office</option>
-                <option value="shop">Shop</option>
-              </select>
+               <select
+                    id="propertyType"
+                    value={propertyType}
+                    onChange={(e) => setPropertyType(e.target.value)}
+                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
+                  >
+                    <option value="" disabled>
+                      Select property type
+                    </option>
+    
+                    <option value="apartment">Apartment</option>
+                    <option value="house">House</option>
+                    <option value="duplex">Duplex</option>
+                    <option value="bungalow">Bungalow</option>
+                    <option value="self-contained">Self Contained</option>
+                    <option value="estate">Estate</option>
+                    <option value="land">Land</option>
+                    <option value="office">Office</option>
+                    <option value="shop">Shop</option>
+                    <option value="other">Other</option>
+                    <option value="car">Cars</option>
+                  </select>
             </div>
 
             <div>

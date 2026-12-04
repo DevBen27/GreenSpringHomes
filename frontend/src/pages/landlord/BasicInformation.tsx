@@ -103,6 +103,7 @@ const BasicInformation = ({ title, setTitle, description, setDescription, proper
                     <option value="duplex">Duplex</option>
                     <option value="bungalow">Bungalow</option>
                     <option value="self-contained">Self Contained</option>
+                    <option value="estate">Estate</option>
                     <option value="land">Land</option>
                     <option value="office">Office</option>
                     <option value="shop">Shop</option>

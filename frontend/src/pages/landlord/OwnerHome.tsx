@@ -69,12 +69,7 @@ const getGreeting = () => {
 
 /* ---------- Small pieces ---------- */
 
-const StatCard = ({
-  icon,
-  label,
-  value,
-  tone,
-}: {
+const StatCard = ({ icon, label, value, tone, }: {
   icon: React.ReactNode;
   label: string;
   value: number;

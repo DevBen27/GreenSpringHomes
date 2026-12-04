@@ -33,16 +33,33 @@ const trustPoints = [
   "24/7 Support",
 ];
 
+
 const HeroSection = () => {
   return (
-    <section className="relative flex min-h-screen w-full items-center overflow-hidden bg-[url('/images/GreenSpringHomes1.jpg')] bg-cover bg-center">
-      {/* Overlay */}
+    <section className="relative flex min-h-screen w-full items-center overflow-hidden bg-black">
+
+      {/* Background Video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/images/GreenSpringHomes1.jpg"
+        className="absolute inset-0 h-full w-full object-cover"
+      >
+        <source src="/videos/hero-background.mp4" type="video/mp4" />
+      </video>
+
+      {/* Dark Overlay */}
       <div className="absolute inset-0 bg-black/60" />
 
       {/* Main Content */}
       <div className="relative z-10 mx-auto flex w-[90%] max-w-7xl items-center justify-between gap-12 py-16 sm:w-[85%] lg:py-24">
+
         {/* LEFT SIDE */}
         <div className="w-full lg:w-[54%]">
+
           {/* Badge */}
           <span className="inline-flex items-center gap-2 rounded-full bg-black/60 px-3 py-2 text-xs text-white backdrop-blur-sm sm:text-sm">
             <MdVerifiedUser size={20} className="shrink-0 text-green-500" />
@@ -65,7 +82,7 @@ const HeroSection = () => {
             providers like carpenters, plumbers and electricians get hired.
           </p>
 
-          {/* Audience cards (one per user type) */}
+          {/* Audience Cards */}
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             {audiences.map(({ icon: Icon, title, text, cta, to }) => (
               <Link
@@ -95,7 +112,7 @@ const HeroSection = () => {
             ))}
           </div>
 
-          {/* Trust points */}
+          {/* Trust Points */}
           <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white">
             {trustPoints.map((point) => (
               <span key={point} className="flex items-center gap-2">
@@ -108,6 +125,7 @@ const HeroSection = () => {
 
         {/* RIGHT SIDE */}
         <div className="relative hidden h-137.5 w-[42%] lg:block">
+
           {/* Glow */}
           <div className="absolute right-10 top-20 h-80 w-80 rounded-full bg-green-500/20 blur-3xl" />
 
@@ -119,11 +137,13 @@ const HeroSection = () => {
               className="h-full w-full rounded-3xl object-cover"
             />
 
-            {/* Image overlay */}
+            {/* Image Overlay */}
             <div className="absolute inset-x-5 bottom-5 rounded-2xl bg-black/60 p-4 text-white backdrop-blur-md">
               <p className="text-xs text-gray-300">Featured Property</p>
               <h3 className="mt-1 text-lg font-semibold">Modern Apartments</h3>
-              <p className="mt-1 text-sm text-green-400">₦3,000,000 / year</p>
+              <p className="mt-1 text-sm text-green-400">
+                ₦3,000,000 / year
+              </p>
             </div>
           </div>
 
@@ -178,5 +198,6 @@ const HeroSection = () => {
     </section>
   );
 };
+
 
 export default HeroSection;

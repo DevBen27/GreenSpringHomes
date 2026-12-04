@@ -70,7 +70,6 @@ export async function addProperty(req, res) {
     // Create property
     const property = new Property({
       owner: req.user.id,
-
       title,
       description,
       propertyType,
@@ -78,12 +77,9 @@ export async function addProperty(req, res) {
       price,
       bedrooms,
       bathrooms,
-
       location,
-
       images: imageUrls,
       video: videoData,
-
       status: "active",
       verificationStatus: "pending",
     });
