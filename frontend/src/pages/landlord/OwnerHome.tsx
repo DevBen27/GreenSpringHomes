@@ -180,8 +180,6 @@ const OwnerHome = () => {
       <div className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
         <CompleteContactBanner />
 
-        <PublicPropertyLink />
-
         {/* Header */}
         <header className="mb-6 flex items-end justify-between gap-4 sm:mb-8">
           <div className="min-w-0">
@@ -203,26 +201,29 @@ const OwnerHome = () => {
         </header>
 
         {/* Overview */}
-        <section className="mb-6 grid grid-cols-2 gap-3 sm:mb-8 sm:gap-4 lg:grid-cols-4">
-          <StatCard
-            icon={<FiHome size={20} />}
-            label="Total properties"
-            value={propertiesCount}
-            tone="bg-green-50 text-green-600"
-          />
-          <StatCard
-            icon={<FiCheckCircle size={20} />}
-            label="Active listings"
-            value={stats.active}
-            tone="bg-emerald-50 text-emerald-600"
-          />
-          <StatCard
-            icon={<FiClock size={20} />}
-            label="Awaiting verification"
-            value={stats.pending}
-            tone="bg-amber-50 text-amber-600"
-          />
-        </section>
+      <section className="mb-6 grid grid-cols-2 gap-3 sm:mb-8 sm:gap-4 lg:grid-cols-4">
+        <StatCard
+          icon={<FiHome size={20} />}
+          label="Total properties"
+          value={propertiesCount}
+          tone="bg-green-50 text-green-600"
+        />
+        <StatCard
+          icon={<FiCheckCircle size={20} />}
+          label="Active listings"
+          value={stats.active}
+          tone="bg-emerald-50 text-emerald-600"
+        />
+        <StatCard
+          icon={<FiClock size={20} />}
+          label="Awaiting verification"
+          value={stats.pending}
+          tone="bg-amber-50 text-amber-600"
+        />
+
+  {/* Personal URL card */}
+  <PublicPropertyLink />
+</section>
 
         {/* Main grid */}
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
