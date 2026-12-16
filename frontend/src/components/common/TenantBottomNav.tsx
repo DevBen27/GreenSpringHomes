@@ -1,14 +1,6 @@
-
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import {
-  FiHome,
-  FiHeart,
-  FiUser,
-  FiTool,
-  FiLogOut,
-  FiHeadphones,
-} from "react-icons/fi";
+import { FiHome, FiHeart, FiUser, FiTool, FiLogOut, FiHeadphones, } from "react-icons/fi";
 import toast from "react-hot-toast";
 import { useAuth } from "../../context/useAuth";
 
